@@ -1,0 +1,64 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 30px;
+  color: #222;
+  background: white;
+  font: 16px/1.55 Georgia, "Times New Roman", serif;
+}
+header { padding-top: 32px; }
+h1 { max-width: 38em; font-size: clamp(1.5rem, 2.7vw, 2.05rem); line-height: 1.16; font-weight: 600; margin: 0; }
+header p { margin: .5em 0 1.2em; }
+a { color: #204c78; text-underline-offset: .15em; }
+a:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #204c78; outline-offset: 3px; }
+nav { display: flex; gap: 1.4rem; border-bottom: 1px solid #888; }
+nav a { padding: 0 0 .4em; }
+nav a[aria-current="page"] { color: #222; text-decoration: none; border-bottom: 2px solid #333; }
+main { padding: 24px 0 32px; }
+h2 { font-size: 1.45rem; margin: 0 0 .4em; }
+h3 { font-size: 1.25rem; margin: 1.6rem 0 .5rem; }
+.picker { display: flex; align-items: baseline; gap: .7em; }
+select { max-width: 100%; width: min(40rem, 100%); min-width: 0; padding: .35em .4em; color: #222; background-color: white; font: 14px/1.4 system-ui, sans-serif; }
+.identifier { color: #565656; font: .86rem/1.4 system-ui, sans-serif; margin: 23px 0 .3rem; }
+.sentence { font: 500 clamp(1.15rem,2.3vw,1.45rem)/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; overflow-wrap: anywhere; }
+.reference { display: flex; gap: 14px; align-items: center; margin: 12px 0 20px; }
+.reference audio { max-width: 290px; }
+audio { display: block; width: 100%; height: 36px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-weight: 600; }
+.audio-table { table-layout: fixed; }
+.audio-table th, .audio-table td { padding: 9px 5px; }
+.audio-table thead { border-block: 1px solid #999; }
+.audio-table th:first-child { text-align: left; width: 110px; }
+.audio-table tbody th { font-weight: normal; }
+.audio-table tr { border-bottom: 1px solid #ddd; }
+.mobile { display: none; }
+details { margin-top: 1rem; font-size: .96rem; }
+summary { cursor: pointer; width: fit-content; color: #204c78; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 16px; }
+dd { margin: 0; }
+.roster { max-width: 950px; }
+.roster th { text-align: left; border-block: 1px solid #999; }
+.roster td, .roster th { padding: .42rem .6rem; vertical-align: top; }
+.roster td { border-bottom: 1px solid #e2e2e2; }
+.roster td:first-child { font: .85rem/1.55 system-ui,sans-serif; overflow-wrap: anywhere; width: 36%; }
+@media (max-width: 940px) {
+  .audio-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .audio-table tbody, .audio-table { display: block; }
+  .audio-table tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px 18px; padding: 12px 0; }
+  .audio-table tbody th { grid-column: 1 / -1; font-weight: bold; }
+  .audio-table td, .audio-table th { padding: 0; }
+  .mobile { display: block; font-size: .9rem; }
+}
+@media (max-width: 560px) {
+  body { padding: 0 15px; }
+  header { padding-top: 18px; }
+  main { padding-top: 15px; }
+  .picker, .reference { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .reference audio { max-width: 100%; }
+  .audio-table tr { grid-template-columns: minmax(0,1fr); }
+  .audio-table td { display: grid; grid-template-columns: 60px minmax(0,1fr); align-items: center; gap: 6px; }
+  .roster td, .roster th { padding-inline: 3px; }
+}
